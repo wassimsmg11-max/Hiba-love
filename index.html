@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>HIBA 👑</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    overflow:hidden;
+    height:100vh;
+    background: linear-gradient(135deg,#ff9aa2,#a18cd1);
+}
+
+/* INTRO */
+#intro {
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:110px;
+    background: radial-gradient(circle,#ff9aa2,#a18cd1);
+    animation:fadeOut 3s forwards 3s;
+}
+
+@keyframes fadeOut {
+    to {opacity:0; visibility:hidden;}
+}
+
+/* LOGIN */
+#login {
+    display:none;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box {
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,0.2);
+    padding:40px;
+    border-radius:20px;
+    color:white;
+    text-align:center;
+}
+
+input {
+    margin:10px;
+    padding:12px;
+    width:220px;
+    border:none;
+    border-radius:10px;
+}
+
+button {
+    padding:10px 20px;
+    border:none;
+    background:white;
+    color:#a18cd1;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* MAIN */
+#main {
+    display:none;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+#text {
+    font-size:36px;
+    max-width:80%;
+}
+
+#loveBtn {
+    margin-top:20px;
+    display:none;
+}
+
+#bigHeart {
+    position:fixed;
+    font-size:120px;
+    display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="intro">HIBA 💜</div>
+
+<div id="login">
+    <div class="box">
+        <h2>Welcome 👑</h2>
+        <input id="f" placeholder="الاسم الاول">
+        <input id="s" placeholder="الاسم الثاني">
+        <br>
+        <button onclick="login()">دخول</button>
+    </div>
+</div>
+
+<div id="main">
+    <div id="text"></div>
+    <button id="loveBtn" onclick="heart()">💖 اضغط هنا</button>
+</div>
+
+<div id="bigHeart">💖 HIBA 💖</div>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+
+// اظهار لوجين
+setTimeout(()=>{
+    document.getElementById("login").style.display="flex";
+},4000);
+
+// تسجيل الدخول
+function login(){
+    if(f.value==="هيبة" && s.value==="هبهوبتي"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("main").style.display="flex";
+        story();
+    } else alert("❌ خطأ");
+}
+
+// كتابة
+function type(text,cb){
+    let i=0;
+    let el=document.getElementById("text");
+    el.innerHTML="";
+    let t=setInterval(()=>{
+        el.innerHTML+=text[i];
+        i++;
+        if(i>=text.length){
+            clearInterval(t);
+            if(cb) setTimeout(cb,2000);
+        }
+    },40);
+}
+
+// القصة
+function story(){
+    type("2010/10/01 💖",()=>{
+        type("كان افضل يوم في العالم فقد ولدت هيبة 💕",()=>{
+            type("كل من ينظر لها يذوب في جمالها 💫",()=>{
+                type("هي فتاة رائعة تحب الحياة 🌸",()=>{
+                    type("تحب الروايات والسعوديين 📚",()=>{
+                        type("وتحب الحلويات 😋",()=>{
+                            document.getElementById("loveBtn").style.display="block";
+                        });
+                    });
+                });
+            });
+        });
+    });
+}
+
+// زر القلب (تم اصلاحه 🔥)
+function heart(){
+    let h=document.getElementById("bigHeart");
+    let music=document.getElementById("music");
+
+    h.style.display="block";
+    music.play(); // الصوت يشتغل هنا
+
+    for(let i=0;i<20;i++){
+        let c=document.createElement("div");
+        c.innerHTML="💖";
+        c.style.position="fixed";
+        c.style.left="50%";
+        c.style.top="50%";
+        c.style.fontSize="30px";
+        c.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),2000);
+    }
+
+    setTimeout(()=>h.style.display="none",3000);
+}
+
+</script>
+
+</body>
+</html>
